@@ -1,0 +1,7 @@
+[install]
+# Bunの依存関係インストール設定
+peer = true
+
+[test]
+# テスト設定
+preload = ["./test/setup.ts"]

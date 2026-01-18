@@ -1,0 +1,337 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+.card {
+  padding: 2em;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+.app-root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  gap: 1rem;
+  background-color: #e0e0e0;
+  color: #000;
+  flex-wrap: wrap;
+}
+
+.app-logo {
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 2px 6px;
+  border: 1px solid #000;
+  background-color: #ffffff;
+}
+
+.header-title {
+  flex: 1 1 auto;
+  text-align: center;
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.header-actions button.auto-on {
+  background-color: #2ecc71;
+  color: #000;
+}
+
+.app-layout {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.preview-wrapper {
+  position: absolute;
+  width: min(32vw, 360px);
+  aspect-ratio: 1 / 1;
+  background-color: #000;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.preview-wrapper canvas {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.editor-pane {
+  flex: 1 1 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #111;
+  display: flex;
+}
+
+.editor-container {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.patch-pane {
+  flex: 1 1 0;
+  background-color: #d0d0d0;
+  display: flex;
+  flex-direction: column;
+}
+
+.patch-canvas {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  background-color: #f8f8f8;
+  overflow: hidden;
+}
+
+.preview-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.preview-overlay canvas,
+.preview-wrapper {
+  pointer-events: auto;
+}
+
+.patch-connections {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.connection-line {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: stroke 0.2s, stroke-width 0.2s;
+}
+
+.connection-line:hover {
+  stroke: rgba(255, 100, 100, 0.9) !important;
+  stroke-width: 3 !important;
+}
+
+.delete-btn {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #c0392b;
+  border-color: #c0392b;
+}
+
+.pd-node {
+  position: absolute;
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  border-radius: 0;
+  min-width: 180px;
+  color: #000000;
+  font-size: 0.8rem;
+  box-shadow: none;
+}
+
+.pd-node-title {
+  background-color: #e0e0e0;
+  padding: 4px 6px;
+  font-weight: 600;
+  text-transform: lowercase;
+}
+
+.pd-node-body {
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pd-node-body label {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 4px;
+}
+
+.pd-node-body input[type='range'] {
+  width: 100%;
+}
+
+.pd-number {
+  width: 3.5rem;
+  background-color: #ffffff;
+  border-radius: 0;
+  border: 1px solid #000000;
+  color: #000000;
+  padding: 2px 4px;
+}
+
+.pd-output {
+  min-width: 140px;
+}
+
+.pd-output-body {
+  padding: 8px 6px;
+  font-size: 0.75rem;
+}
+
+.pd-inlet,
+.pd-outlet {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #000000;
+}
+
+.pd-outlet {
+  right: -5px;
+  top: 40px;
+}
+
+.pd-inlet {
+  left: -5px;
+  top: 26px;
+}
+
+.patch-footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.2);
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  background-color: #e0e0e0;
+  flex-wrap: wrap;
+}
+
+.patch-code-label {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+
+.patch-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+  opacity: 1;
+}
+
+.patch-footer-left {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.patch-events {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.patch-event-item {
+  padding: 2px 4px;
+  border: 1px solid #000;
+  background-color: #f0f0f0;
+  font-size: 0.7rem;
+}
+
+.r3f-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.react-wrapper {
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
